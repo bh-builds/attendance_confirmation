@@ -569,7 +569,7 @@
       </div>
     </div>
 
-<div class="footer-note">
+    <div class="footer-note">
       <a href="./pivot.html" target="_blank" rel="noopener noreferrer" class="footer-pivot-link">
         <span>&#128202; Lihat Rekap Lengkap (PivotTable) &rarr;</span>
       </a>
@@ -664,6 +664,53 @@
     });
 
     /**
+     * Normalizes date strings (ISO timestamps from GAS, YYYY-MM-DD, or D/M/YYYY)
+     * into DD/MM/YYYY in Asia/Jakarta timezone without UTC day-shift bugs.
+     */
+    function formatDateID(raw) {
+      if (!raw || raw === '-') return '-';
+      const str = String(raw).trim();
+
+      // Already DD/MM/YYYY or D/M/YYYY (avoid JS new Date() parsing DD/MM as MM/DD)
+      const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmyMatch) {
+        const day = dmyMatch[1].padStart(2, '0');
+        const month = dmyMatch[2].padStart(2, '0');
+        const year = dmyMatch[3];
+        return `${day}/${month}/${year}`;
+      }
+
+      // YYYY-MM-DD plain date string
+      const ymdMatch = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (ymdMatch) {
+        const year = ymdMatch[1];
+        const month = ymdMatch[2].padStart(2, '0');
+        const day = ymdMatch[3].padStart(2, '0');
+        return `${day}/${month}/${year}`;
+      }
+
+      // ISO 8601 / GMT Date serialized by Google Apps Script (e.g. 2026-11-12T17:00:00.000Z)
+      const dt = new Date(str);
+      if (!isNaN(dt.getTime())) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }).formatToParts(dt);
+
+        const day = parts.find(p => p.type === 'day')?.value;
+        const month = parts.find(p => p.type === 'month')?.value;
+        const year = parts.find(p => p.type === 'year')?.value;
+        if (day && month && year) {
+          return `${day}/${month}/${year}`;
+        }
+      }
+
+      return str;
+    }
+
+    /**
      * Converts any time string (including 12-hour AM/PM or unpadded H:mm:ss)
      * strictly into 24-hour HH:mm:ss format. Returns '-' if empty/invalid.
      */
@@ -689,7 +736,13 @@
       if (str.includes('T') || str.includes('GMT')) {
         const dt = new Date(str);
         if (!isNaN(dt.getTime())) {
-          return `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}:${String(dt.getSeconds()).padStart(2, '0')}`;
+          return new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(dt);
         }
       }
 
@@ -914,12 +967,13 @@
         }
 
         const statusText = formatStatusLabel(rec, isUnderSixHours);
+        const dateFormatted = formatDateID(rec.date);
         const checkIn24 = formatTime24(rec.checkIn);
         const checkOut24 = formatTime24(rec.checkOut);
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><strong>${rec.date}</strong></td>
+          <td><strong>${dateFormatted}</strong></td>
           <td>${checkIn24}</td>
           <td>${checkOut24}</td>
           <td>${rec.duration}</td>
@@ -938,7 +992,10 @@
       const checkIn24 = formatTime24(rec.checkIn);
       const checkOut24 = formatTime24(rec.checkOut);
 
-      document.getElementById('modalDate').value = rec.date;
+      const modalDateInput = document.getElementById('modalDate');
+      modalDateInput.value = formatDateID(rec.date);
+      modalDateInput.dataset.rawDate = rec.date;
+
       document.getElementById('modalCheckIn').value =
         (checkIn24 && checkIn24 !== '-' && checkIn24 !== '00:00:00') ? checkIn24 : '';
       document.getElementById('modalCheckOut').value =
@@ -1023,10 +1080,11 @@
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
 
+      const modalDateEl = document.getElementById('modalDate');
       const payload = {
         name: person.name,
         nip: person.nip,
-        date: document.getElementById('modalDate').value,
+        date: modalDateEl.dataset.rawDate || modalDateEl.value,
         status: 'Terklarifikasi',
         checkIn: checkInVal,
         checkOut: checkOutVal,
@@ -1053,7 +1111,7 @@
         alert('Gagal menyimpan : ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Simpan';
+        btn.textContent = 'Simpan Klarifikasi';
       }
     }
   </script>
