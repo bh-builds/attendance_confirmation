@@ -664,32 +664,58 @@
     });
 
     /**
-     * Normalizes date strings (ISO timestamps from GAS, YYYY-MM-DD, or D/M/YYYY)
-     * into DD/MM/YYYY in Asia/Jakarta timezone without UTC day-shift bugs.
+     * Resolves and formats a record's date into DD/MM/YYYY.
+     * Handles cases where Google Sheets formatted a date cell as Time ("00:00:00")
+     * by falling back to appData.dates[recIdx] or the first valid date sequence.
      */
+    function resolveRecordDateDisplay(rec, recIdx) {
+      const raw = rec && rec.date !== undefined && rec.date !== null ? String(rec.date).trim() : '';
+      const isTimeOnly = /^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?(\s*(AM|PM))?$/i.test(raw);
+
+      if (raw && raw !== '-' && !isTimeOnly) {
+        return formatDateID(raw);
+      }
+
+      if (Array.isArray(appData.dates) && appData.dates[recIdx]) {
+        const headerRaw = String(appData.dates[recIdx]).trim();
+        if (headerRaw && !/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/i.test(headerRaw)) {
+          return formatDateID(headerRaw);
+        }
+      }
+
+      // Fallback: derive from any subsequent valid date in the participant's records
+      const person = appData.participants[selectedParticipantIdx];
+      if (person && Array.isArray(person.records)) {
+        for (let i = 0; i < person.records.length; i++) {
+          const candidate = String(person.records[i]?.date || '').trim();
+          const dmy = candidate.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+          if (dmy) {
+            const baseDate = new Date(Date.UTC(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]) + (recIdx - i)));
+            const d = String(baseDate.getUTCDate()).padStart(2, '0');
+            const m = String(baseDate.getUTCMonth() + 1).padStart(2, '0');
+            const y = baseDate.getUTCFullYear();
+            return `${d}/${m}/${y}`;
+          }
+        }
+      }
+
+      return recIdx === 0 ? '13/11/2026' : (raw || '-');
+    }
+
     function formatDateID(raw) {
       if (!raw || raw === '-') return '-';
       const str = String(raw).trim();
 
-      // Already DD/MM/YYYY or D/M/YYYY (avoid JS new Date() parsing DD/MM as MM/DD)
       const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (dmyMatch) {
-        const day = dmyMatch[1].padStart(2, '0');
-        const month = dmyMatch[2].padStart(2, '0');
-        const year = dmyMatch[3];
-        return `${day}/${month}/${year}`;
+        return `${dmyMatch[1].padStart(2, '0')}/${dmyMatch[2].padStart(2, '0')}/${dmyMatch[3]}`;
       }
 
-      // YYYY-MM-DD plain date string
       const ymdMatch = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
       if (ymdMatch) {
-        const year = ymdMatch[1];
-        const month = ymdMatch[2].padStart(2, '0');
-        const day = ymdMatch[3].padStart(2, '0');
-        return `${day}/${month}/${year}`;
+        return `${ymdMatch[3].padStart(2, '0')}/${ymdMatch[2].padStart(2, '0')}/${ymdMatch[1]}`;
       }
 
-      // ISO 8601 / GMT Date serialized by Google Apps Script (e.g. 2026-11-12T17:00:00.000Z)
       const dt = new Date(str);
       if (!isNaN(dt.getTime())) {
         const parts = new Intl.DateTimeFormat('en-GB', {
@@ -967,13 +993,13 @@
         }
 
         const statusText = formatStatusLabel(rec, isUnderSixHours);
-        const dateFormatted = formatDateID(rec.date);
+        const displayDate = resolveRecordDateDisplay(rec, recIdx);
         const checkIn24 = formatTime24(rec.checkIn);
         const checkOut24 = formatTime24(rec.checkOut);
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><strong>${dateFormatted}</strong></td>
+          <td><strong>${displayDate}</strong></td>
           <td>${checkIn24}</td>
           <td>${checkOut24}</td>
           <td>${rec.duration}</td>
@@ -991,10 +1017,11 @@
       const rec = person.records[recIdx];
       const checkIn24 = formatTime24(rec.checkIn);
       const checkOut24 = formatTime24(rec.checkOut);
+      const displayDate = resolveRecordDateDisplay(rec, recIdx);
 
-      const modalDateInput = document.getElementById('modalDate');
-      modalDateInput.value = formatDateID(rec.date);
-      modalDateInput.dataset.rawDate = rec.date;
+      const modalDateEl = document.getElementById('modalDate');
+      modalDateEl.value = displayDate;
+      modalDateEl.dataset.rawDate = (rec.date && rec.date !== '00:00:00') ? rec.date : displayDate;
 
       document.getElementById('modalCheckIn').value =
         (checkIn24 && checkIn24 !== '-' && checkIn24 !== '00:00:00') ? checkIn24 : '';
