@@ -19,6 +19,134 @@
     })();
   </script>
   <style>
+    /* Unified responsive header alignment matching index.html */
+    .site-header .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+    .site-header .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .site-header .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .site-header .brand-logo {
+      flex-shrink: 0;
+    }
+    .site-header .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .site-header .brand-title,
+    .site-header .brand-subtitle {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-header .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .site-header .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .site-header .nav-tab,
+    .site-header .refresh-btn,
+    .site-header .theme-toggle-group {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .site-header .header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 10px;
+      }
+      .site-header .header-left {
+        display: contents;
+      }
+      .site-header .brand-lockup {
+        order: 1;
+        flex: 1 1 auto;
+      }
+      .site-header .header-actions {
+        order: 2;
+      }
+      .site-header .header-divider {
+        display: none;
+      }
+      .site-header .header-nav {
+        order: 3;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .site-header .header-nav::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .site-header .header-inner {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .site-header .brand-logo {
+        width: 30px;
+        height: 30px;
+      }
+      .site-header .brand-title {
+        font-size: 13.5px;
+      }
+      .site-header .brand-subtitle {
+        font-size: 9.5px;
+      }
+      .site-header .refresh-btn {
+        padding: 0 10px;
+        height: 32px;
+        font-size: 12px;
+      }
+      .site-header .refresh-btn .btn-label-long {
+        display: none;
+      }
+      .site-header .nav-tab {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .site-header .brand-subtitle {
+        display: none;
+      }
+    }
+
     /* Page-specific helpers aligned with style.css tokens */
     .admin-toolbar {
       display: flex;
@@ -67,11 +195,7 @@
       color: var(--emerald-text);
       border: 1px solid var(--emerald-border);
     }
-    .status-pill.is-short {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
+    .status-pill.is-short,
     .status-pill.is-pending {
       background: var(--amber-bg);
       color: var(--amber-text);
@@ -194,7 +318,7 @@
             <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
             <path d="M16 16h5v5"></path>
           </svg>
-          <span>Muat Ulang Data</span>
+          <span>Muat Ulang<span class="btn-label-long"> Data</span></span>
         </button>
       </div>
     </div>
