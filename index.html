@@ -27,11 +27,90 @@
       margin: 0 auto;
       padding: 16px 14px 28px;
     }
-    .header-inner.is-compact {
+
+    /* Enforce single-row horizontal alignment on mobile, tablet, and desktop */
+    .site-header .header-inner.is-compact {
       max-width: 460px;
-      padding: 0 14px;
       height: 58px;
+      min-height: 58px;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+    .site-header .header-inner.is-compact .header-left {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1 1 auto;
+      width: auto;
+    }
+    .site-header .header-inner.is-compact .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .site-header .header-inner.is-compact .brand-logo {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+    .site-header .header-inner.is-compact .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .site-header .header-inner.is-compact .brand-title {
+      font-size: 13.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-header .header-inner.is-compact .brand-subtitle {
+      font-size: 9.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-header .header-inner.is-compact .header-actions {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+      width: auto;
+    }
+    .site-header .header-inner.is-compact .nav-tab {
+      height: 32px;
+      padding: 0 9px;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .site-header .header-inner.is-compact .theme-toggle-group {
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 380px) {
+      .site-header .header-inner.is-compact {
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .site-header .header-inner.is-compact .brand-subtitle {
+        display: none;
+      }
+      .site-header .header-inner.is-compact .nav-tab {
+        padding: 0 7px;
+      }
+    }
+
     .surface-card {
       background: var(--surface);
       border: 1px solid var(--border);
