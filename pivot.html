@@ -19,6 +19,135 @@
     })();
   </script>
   <style>
+    /* Unified responsive header alignment matching index.html */
+    .site-header .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+    .site-header .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .site-header .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .site-header .brand-logo {
+      flex-shrink: 0;
+    }
+    .site-header .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .site-header .brand-title,
+    .site-header .brand-subtitle {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-header .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .site-header .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .site-header .nav-tab,
+    .site-header .nav-btn,
+    .site-header .refresh-btn,
+    .site-header .theme-toggle-group {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .site-header .header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 10px;
+      }
+      .site-header .header-left {
+        display: contents;
+      }
+      .site-header .brand-lockup {
+        order: 1;
+        flex: 1 1 auto;
+      }
+      .site-header .header-actions {
+        order: 2;
+      }
+      .site-header .header-divider {
+        display: none;
+      }
+      .site-header .header-nav {
+        order: 3;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .site-header .header-nav::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .site-header .header-inner {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .site-header .brand-logo {
+        width: 30px;
+        height: 30px;
+      }
+      .site-header .brand-title {
+        font-size: 13.5px;
+      }
+      .site-header .brand-subtitle {
+        font-size: 9.5px;
+      }
+      .site-header .header-actions {
+        gap: 6px;
+      }
+      .site-header .nav-btn,
+      .site-header .refresh-btn,
+      .site-header .nav-tab {
+        padding: 0 9px;
+        height: 32px;
+        font-size: 12px;
+      }
+      .site-header .nav-btn .btn-label-long {
+        display: none;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .site-header .brand-subtitle {
+        display: none;
+      }
+    }
+
     /* Pivot-specific sticky columns: ONLY 'No' and 'Nama Peserta' are sticky */
     .pivot-kpi-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -199,14 +328,14 @@
           </button>
         </div>
 
-        <button type="button" class="nav-btn" onclick="loadPivotData()">
+        <button type="button" class="nav-btn" onclick="loadPivotData()" title="Muat Ulang">
           <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
             <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
             <path d="M16 16h5v5"></path>
           </svg>
-          <span>Muat Ulang</span>
+          <span class="btn-label-long">Muat Ulang</span>
         </button>
 
         <button type="button" class="refresh-btn" onclick="exportFilteredCSV()">
@@ -215,7 +344,7 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Unduh CSV</span>
+          <span>CSV</span>
         </button>
       </div>
     </div>
