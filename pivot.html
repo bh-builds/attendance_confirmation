@@ -6,854 +6,158 @@
   <title>Rekapitulasi Kehadiran HKN ke-62 • Kementerian Kesehatan RI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="256x256" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('hkn62_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
-      --kemenkes-teal: #00796b;
-      --kemenkes-teal-dark: #004d40;
-      --kemenkes-tosca: #009688;
-      --kemenkes-lime: #8bc34a;
-      --kemenkes-soft: #e0f2f1;
-      --kemenkes-mint: #f2f8f7;
-      --surface: #ffffff;
-      --border: #d5e5e3;
-      --border-strong: #b2dfdb;
-      --text: #102a27;
-      --muted: #526d6a;
+    /* Pivot-specific sticky columns: ONLY 'No' and 'Nama Peserta' are sticky */
+    .pivot-kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #e4f3f1 0%, var(--kemenkes-mint) 30%, #f8fbfa 100%);
-      color: var(--text);
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-    }
-
-    .page-wrapper {
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-
-    /* Header Banner */
-    .hero-header {
-      background: linear-gradient(135deg, var(--kemenkes-teal-dark) 0%, var(--kemenkes-teal) 55%, var(--kemenkes-tosca) 100%);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 24px 28px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(0, 91, 79, 0.18);
-      position: relative;
-      overflow: hidden;
+    .pivot-toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .hero-header::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--kemenkes-lime) 0%, #cddc39 100%);
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--kemenkes-lime);
-      box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.35);
-    }
-
-    .hero-title h1 {
-      margin: 0 0 4px 0;
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-title p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 12px;
-      padding: 10px 16px;
-      min-width: 125px;
-      backdrop-filter: blur(4px);
-    }
-
-    .stat-pill .stat-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.85);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .stat-pill .stat-value {
-      font-size: 1.25rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Controls Bar */
-    .controls-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(0, 91, 79, 0.05);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
-
-    .search-group {
+    .pivot-search-group {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      align-items: center;
-      flex: 1;
-      min-width: 260px;
+      flex: 1 1 320px;
+      min-width: 0;
     }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 220px;
+    .pivot-search-group .search-box {
+      flex: 1 1 240px;
       max-width: 360px;
     }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 34px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      color: var(--text);
-      background: #fbfdfc;
-      transition: all 0.15s ease;
-    }
-
-    .search-box input:focus {
-      outline: none;
-      border-color: var(--kemenkes-tosca);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.14);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--kemenkes-tosca);
+    .legend-group {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .clear-btn {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: var(--kemenkes-soft);
-      color: var(--kemenkes-teal-dark);
-      border: none;
-      border-radius: 50%;
-      width: 20px;
-      height: 20px;
-      font-size: 0.9rem;
-      line-height: 1;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .filter-select {
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      color: var(--text);
-      background: #fbfdfc;
-      cursor: pointer;
-    }
-
-    .filter-select:focus {
-      outline: none;
-      border-color: var(--kemenkes-tosca);
-    }
-
-    .action-group {
-      display: flex;
       gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
-    .btn {
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      background: var(--kemenkes-mint);
-      border-color: var(--kemenkes-tosca);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--kemenkes-teal) 0%, var(--kemenkes-tosca) 100%);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 2px 8px rgba(0, 121, 107, 0.22);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--kemenkes-teal-dark) 0%, var(--kemenkes-teal) 100%);
-    }
-
-    /* Legend */
-    .legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      padding: 0 4px;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Pivot Table Container */
-    .table-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 4px 16px rgba(0, 91, 79, 0.06);
-      overflow: hidden;
-    }
-
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      max-height: 72vh;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-      font-size: 0.8rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    thead {
+    /* Sticky Col 0 ('No') + Sticky Col 1 ('Nama Peserta') */
+    #pivotTable th.sticky-col-0,
+    #pivotTable td.sticky-col-0 {
       position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    /* Row 1: Date Group Headers */
-    thead tr.date-group-row th {
-      background: var(--kemenkes-teal-dark);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 9px 10px;
-      text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-      border-right: 1px solid rgba(255, 255, 255, 0.22);
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-
-    thead tr.date-group-row th.identity-group {
-      background: #003d33;
-      text-align: left;
-      padding-left: 14px;
-    }
-
-    /* Row 2: Sub-headers (Datang, Pulang, Durasi) */
-    thead tr.sub-header-row th {
-      background: var(--kemenkes-soft);
-      color: var(--kemenkes-teal-dark);
-      font-weight: 700;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 8px;
-      border-bottom: 2px solid var(--border-strong);
-      border-right: 1px solid #cce3e0;
-      white-space: nowrap;
-      text-align: center;
-    }
-
-    /* Sticky Left Columns (No, Nama, NIP) */
-    .sticky-col-1,
-    .sticky-col-2,
-    .sticky-col-3 {
-      position: sticky;
-      z-index: 10;
-    }
-
-    .sticky-col-1 {
       left: 0;
-      min-width: 40px;
-      max-width: 40px;
-      text-align: center !important;
+      width: 44px;
+      min-width: 44px;
+      max-width: 44px;
+      text-align: center;
+      z-index: 3;
+    }
+    #pivotTable td.sticky-col-0 {
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+    #pivotTable th.sticky-col-0 {
+      top: 0;
+      background: var(--table-header-bg);
+      z-index: 7;
     }
 
-    .sticky-col-2 {
-      left: 40px;
-      min-width: 190px;
-      max-width: 220px;
-      text-align: left !important;
+    /* Offset style.css .sticky-col-1 ('Nama Peserta') directly beside 'No' (44px) */
+    #pivotTable th.sticky-col-1,
+    #pivotTable td.sticky-col-1 {
+      left: 44px;
+    }
+    #pivotTable tbody tr:nth-child(even) td.sticky-col-0 {
+      background-color: var(--surface-zebra);
+    }
+    #pivotTable tbody tr:hover td.sticky-col-0 {
+      background-color: var(--primary-light);
     }
 
-    .sticky-col-3 {
-      left: 230px;
-      min-width: 138px;
-      max-width: 138px;
-      text-align: left !important;
-      border-right: 2px solid var(--border-strong) !important;
+    /* Non-sticky NIP & time cells */
+    #pivotTable td.time-cell {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--text-secondary);
     }
-
-    thead .sticky-col-1,
-    thead .sticky-col-2,
-    thead .sticky-col-3 {
-      z-index: 30;
-    }
-
-    thead tr.sub-header-row th.sticky-col-1,
-    thead tr.sub-header-row th.sticky-col-2,
-    thead tr.sub-header-row th.sticky-col-3 {
-      background: #d2ece9;
-    }
-
-    tbody td {
-      padding: 8px;
-      border-bottom: 1px solid #edf5f4;
-      border-right: 1px solid #f0f6f5;
-      white-space: nowrap;
-      background: #ffffff;
+    #pivotTable td.dur-cell {
       text-align: center;
     }
-
-    tbody tr:nth-child(even) td {
-      background: #fafdfc;
+    #pivotTable th.group-divider,
+    #pivotTable td.group-divider {
+      border-right: 2px solid var(--sticky-divider);
     }
-
-    tbody tr:hover td {
-      background: #eef8f6;
-    }
-
-    tbody td.col-name {
-      font-weight: 700;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    tbody td.col-nip {
-      color: var(--muted);
-      font-size: 0.76rem;
-    }
-
-    td.group-divider,
-    th.group-divider {
-      border-right: 2px solid var(--border-strong) !important;
-    }
-
     .empty-dash {
-      color: #b0c4c2;
+      color: var(--text-faint);
     }
 
-    /* Duration Pills */
+    /* Duration Badges */
     .dur-pill {
       display: inline-block;
       padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 600;
     }
-
     .dur-ok {
-      background: #e8f5e9;
-      color: #1b5e20;
-      border: 1px solid #c8e6c9;
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
     }
-
     .dur-short {
-      background: #fef3c7;
-      color: #78350f;
-      border: 1px solid #fde68a;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
     }
-
     .dur-zero {
-      background: #ffebee;
-      color: #b71c1c;
-      border: 1px solid #ffcdd2;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
     }
 
-    .state-message {
+    .page-footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px 24px;
       text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.88rem;
+      font-size: 12px;
+      color: var(--text-muted);
     }
-
-    .state-error {
-      color: #b71c1c;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 14px;
-    }
-
-    @media (max-width: 640px) {
-      body {
-        padding: 12px;
-      }
-      .sticky-col-2 {
-        min-width: 145px;
-        max-width: 155px;
-      }
-      .sticky-col-3 {
-        position: static;
-        border-right: 1px solid #edf5f4 !important;
+    @media (max-width: 768px) {
+      .page-footer {
+        padding: 0 12px 20px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="page-wrapper">
-    <!-- Hero Header -->
-    <div class="hero-header">
-      <div class="hero-title">
-        <div class="brand-badge">
-          <span class="brand-dot"></span>
-          <span>Kementerian Kesehatan RI • HKN ke-62</span>
-        </div>
-        <h1>Matriks Rekapitulasi Kehadiran (PivotTable)</h1>
-        <p>Tampilan lengkap jam datang, jam pulang, dan total durasi kehadiran peserta per tanggal kegiatan.</p>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-pill">
-          <span class="stat-label">Total Peserta</span>
-          <span class="stat-value" id="statParticipants">-</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-label">Hari Kegiatan</span>
-          <span class="stat-value" id="statDates">-</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Filter & Search Controls -->
-    <div class="controls-card">
-      <div class="search-group">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7.5"></circle>
-              <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
-            </svg>
-          </span>
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Cari nama peserta atau NIP..."
-            oninput="applyFilters()"
-          >
-          <button type="button" id="clearSearchBtn" class="clear-btn" onclick="clearSearch()" aria-label="Hapus pencarian">&times;</button>
-        </div>
-
-        <select id="statusFilter" class="filter-select" onchange="applyFilters()">
-          <option value="ALL">Semua Peserta</option>
-          <option value="HAS_SHORT">Memiliki Durasi Kurang (&lt; 6 Jam)</option>
-          <option value="HAS_ZERO">Belum Absen Pulang (0 Jam 0 Menit)</option>
-          <option value="COMPLETE_ONLY">Semua Kehadiran Lengkap (&ge; 6 Jam)</option>
-        </select>
-      </div>
-
-      <div class="action-group">
-        <button type="button" class="btn" onclick="loadPivotData()">&#8635; Muat Ulang</button>
-        <button type="button" class="btn btn-primary" onclick="exportFilteredCSV()">&#11015; Unduh CSV</button>
-      </div>
-    </div>
-
-    <!-- Color Legend -->
-    <div class="legend-bar">
-      <strong>Keterangan Durasi:</strong>
-      <span class="legend-item"><span class="dur-pill dur-ok">&ge; 6 Jam</span> Memenuhi</span>
-      <span class="legend-item"><span class="dur-pill dur-short">&lt; 6 Jam</span> Kurang</span>
-      <span class="legend-item"><span class="dur-pill dur-zero">0 jam 0 menit</span> Belum Absen Pulang</span>
-    </div>
-
-    <!-- Pivot Table -->
-    <div class="table-card">
-      <div class="table-scroll">
-        <table id="pivotTable">
-          <thead id="pivotTableHead">
-            <tr class="date-group-row">
-              <th class="identity-group">Memuat struktur tabel...</th>
-            </tr>
-          </thead>
-          <tbody id="pivotTableBody">
-            <tr>
-              <td class="state-message">Sedang mengambil data dari sheet <strong>PivotTable</strong>...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="footer-note">Sumber Data: DaftarHadirHKN62 (Sheet PivotTable) • Kementerian Kesehatan RI</div>
-  </div>
-
-  <script>
-    const SPREADSHEET_ID = '1FfbhZIa7wJIHpTjfB4domAnzf7boYX7FiFpu1fgbcsA';
-    const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=PivotTable`;
-
-    let pivotData = { dates: [], participants: [] };
-    let filteredParticipants = [];
-
-    window.addEventListener('DOMContentLoaded', loadPivotData);
-
-    async function loadPivotData() {
-      const tbody = document.getElementById('pivotTableBody');
-      tbody.innerHTML = '<tr><td colspan="18" class="state-message">Sedang memuat data dari sheet <strong>PivotTable</strong>...</td></tr>';
-
-      try {
-        const res = await fetch(GVIZ_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        pivotData = parseGvizPivotTable(text);
-        renderPivotApp();
-      } catch (err) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="18" class="state-message state-error">
-              Gagal memuat data PivotTable: ${escapeHtml(err.message)}
-            </td>
-          </tr>`;
-      }
-    }
-
-    function parseGvizPivotTable(rawText) {
-      const jsonStr = rawText.replace(/^[^(]+\(/, '').replace(/\);?\s*$/, '');
-      const obj = JSON.parse(jsonStr);
-      const rows = obj.table?.rows || [];
-
-      let subHeaderRowIdx = -1;
-      for (let i = 0; i < Math.min(rows.length, 8); i++) {
-        const c = rows[i].c || [];
-        if (getCellStr(c[0]) === 'Nama' && getCellStr(c[1]) === 'NIP') {
-          subHeaderRowIdx = i;
-          break;
-        }
-      }
-
-      if (subHeaderRowIdx < 1) {
-        throw new Error('Header kolom Nama / NIP tidak ditemukan pada sheet PivotTable.');
-      }
-
-      const dateCells = rows[subHeaderRowIdx - 1]?.c || [];
-      const dates = [];
-      const dateColStarts = [];
-
-      for (let c = 2; c < dateCells.length; c += 3) {
-        const rawDate = getCellStr(dateCells[c]);
-        if (rawDate && !/^(grand\s*)?total$/i.test(rawDate)) {
-          dates.push(rawDate);
-          dateColStarts.push(c);
-        }
-      }
-
-      const participants = [];
-      for (let r = subHeaderRowIdx + 1; r < rows.length; r++) {
-        const cells = rows[r].c || [];
-        const name = getCellStr(cells[0]);
-        if (!name || /grand total/i.test(name)) continue;
-
-        const nip = getCellStr(cells[1]) || '-';
-        const records = dateColStarts.map((startCol) => {
-          const checkIn = formatTime24(getCellStr(cells[startCol]) || '-');
-          const checkOut = formatTime24(getCellStr(cells[startCol + 1]) || '-');
-          const duration = getCellStr(cells[startCol + 2]) || '-';
-          const minutes = parseDurationMinutes(duration);
-          return { checkIn, checkOut, duration, minutes };
-        });
-
-        participants.push({ name, nip, records });
-      }
-
-      participants.sort((a, b) => a.name.localeCompare(b.name, 'id'));
-      return { dates, participants };
-    }
-
-    function getCellStr(cell) {
-      if (!cell) return '';
-      const val = cell.f ?? cell.v;
-      return val != null ? String(val).trim() : '';
-    }
-
-    function formatTime24(raw) {
-      if (!raw || raw === '-') return '-';
-      const str = String(raw).trim();
-      if (str === '00:00:00') return '00:00:00';
-
-      const match = str.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?\s*(AM|PM)?$/i);
-      if (!match) return str;
-
-      let hrs = parseInt(match[1], 10);
-      const mins = parseInt(match[2], 10);
-      const secs = match[3] !== undefined ? parseInt(match[3], 10) : 0;
-      const period = match[4]?.toUpperCase();
-
-      if (period === 'PM' && hrs < 12) hrs += 12;
-      if (period === 'AM' && hrs === 12) hrs = 0;
-
-      if (hrs >= 0 && hrs <= 23 && mins >= 0 && mins <= 59 && secs >= 0 && secs <= 59) {
-        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      }
-      return str;
-    }
-
-    function parseDurationMinutes(durationStr) {
-      if (!durationStr || durationStr === '-') return null;
-      const str = String(durationStr).trim().toLowerCase();
-      const jamMatch = str.match(/(\d+)\s*jam/);
-      const menitMatch = str.match(/(\d+)\s*menit/);
-      if (!jamMatch && !menitMatch) return null;
-
-      const hrs = jamMatch ? parseInt(jamMatch[1], 10) : 0;
-      const mins = menitMatch ? parseInt(menitMatch[1], 10) : 0;
-      return hrs * 60 + mins;
-    }
-
-    function renderPivotApp() {
-      document.getElementById('statParticipants').textContent = pivotData.participants.length;
-      document.getElementById('statDates').textContent = pivotData.dates.length;
-      buildTableHeaders();
-      applyFilters();
-    }
-
-    function buildTableHeaders() {
-      const thead = document.getElementById('pivotTableHead');
-      const dateHeaders = pivotData.dates
-        .map((date) => `<th colspan="3" class="group-divider">${escapeHtml(date)}</th>`)
-        .join('');
-
-      const subHeaders = pivotData.dates
-        .map(() => '<th>Datang</th><th>Pulang</th><th class="group-divider">Durasi</th>')
-        .join('');
-
-      thead.innerHTML = `
-        <tr class="date-group-row">
-          <th class="identity-group sticky-col-1" rowspan="2">No</th>
-          <th class="identity-group sticky-col-2" rowspan="2">Nama Peserta</th>
-          <th class="identity-group sticky-col-3" rowspan="2">NIP</th>
-          ${dateHeaders}
-        </tr>
-        <tr class="sub-header-row">
-          ${subHeaders}
-        </tr>
-      `;
-    }
-
-    function clearSearch() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      applyFilters();
-      input.focus();
-    }
-
-    function applyFilters() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const statusFilter = document.getElementById('statusFilter').value;
-      document.getElementById('clearSearchBtn').style.display = query ? 'flex' : 'none';
-
-      filteredParticipants = pivotData.participants.filter((person) => {
-        const matchesText =
-          !query ||
-          person.name.toLowerCase().includes(query) ||
-          person.nip.toLowerCase().includes(query);
-
-        if (!matchesText) return false;
-        if (statusFilter === 'ALL') return true;
-
-        const activeRecs = person.records.filter((r) => r.duration !== '-');
-        if (statusFilter === 'HAS_SHORT') {
-          return activeRecs.some((r) => r.minutes !== null && r.minutes > 0 && r.minutes < 360);
-        }
-        if (statusFilter === 'HAS_ZERO') {
-          return activeRecs.some((r) => r.minutes === 0);
-        }
-        if (statusFilter === 'COMPLETE_ONLY') {
-          return activeRecs.length > 0 && activeRecs.every((r) => r.minutes !== null && r.minutes >= 360);
-        }
-        return true;
-      });
-
-      renderTableBody();
-    }
-
-    function renderTableBody() {
-      const tbody = document.getElementById('pivotTableBody');
-      const totalCols = 3 + pivotData.dates.length * 3;
-
-      if (!filteredParticipants.length) {
-        tbody.innerHTML = `<tr><td colspan="${totalCols}" class="state-message">Tidak ada data peserta yang sesuai dengan filter pencarian.</td></tr>`;
-        return;
-      }
-
-      const emptyDash = '<span class="empty-dash">-</span>';
-
-      tbody.innerHTML = filteredParticipants
-        .map((person, idx) => {
-          const cellsHtml = pivotData.dates
-            .map((_, dIdx) => {
-              const rec = person.records[dIdx] || { checkIn: '-', checkOut: '-', duration: '-', minutes: null };
-              const inHtml = rec.checkIn === '-' ? emptyDash : escapeHtml(rec.checkIn);
-              const outHtml = rec.checkOut === '-' ? emptyDash : escapeHtml(rec.checkOut);
-
-              let durHtml = emptyDash;
-              if (rec.duration !== '-') {
-                let pillClass = 'dur-ok';
-                if (rec.minutes === 0) pillClass = 'dur-zero';
-                else if (rec.minutes !== null && rec.minutes < 360) pillClass = 'dur-short';
-
-                durHtml = `<span class="dur-pill ${pillClass}">${escapeHtml(rec.duration)}</span>`;
-              }
-
-              return `<td>${inHtml}</td><td>${outHtml}</td><td class="group-divider">${durHtml}</td>`;
-            })
-            .join('');
-
-          return `
-            <tr>
-              <td class="sticky-col-1">${idx + 1}</td>
-              <td class="sticky-col-2 col-name" title="${escapeHtml(person.name)}">${escapeHtml(person.name)}</td>
-              <td class="sticky-col-3 col-nip">${escapeHtml(person.nip)}</td>
-              ${cellsHtml}
-            </tr>
-          `;
-        })
-        .join('');
-    }
-
-    function exportFilteredCSV() {
-      if (!filteredParticipants.length) return;
-
-      const headers = ['No', 'Nama', 'NIP'];
-      pivotData.dates.forEach((date) => {
-        headers.push(`${date} - Datang`, `${date} - Pulang`, `${date} - Durasi`);
-      });
-
-      const csvRows = [headers.map(escapeCsv).join(',')];
-
-      filteredParticipants.forEach((person, idx) => {
-        const row = [idx + 1, person.name, `="${person.nip === '-' ? '' : person.nip}"`];
-        pivotData.dates.forEach((_, dIdx) => {
-          const rec = person.records[dIdx] || {};
-          row.push(rec.checkIn || '-', rec.checkOut || '-', rec.duration || '-');
-        });
-        csvRows.push(row.map(escapeCsv).join(','));
-      });
-
-      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Rekap_PivotTable_HKN62.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeCsv(val) {
-      const str = String(val ?? '');
-      if (str.startsWith('="')) return str;
-      return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-  </script>
-</body>
-</html>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="./pivot.html" class="brand-lockup">
+          <img src="./favicon.png" alt="Logo Kemenkes RI" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-title">GeoAttend <span class="brand-accent">HKN ke-62</span></span>
+            <span class="brand-subtitle">KEMENTERIAN KESEHATAN RI</span>
+          </div>
+        </a>
+        <div class="header-divider" aria-hidden="true"></div>
+        <nav class="header-nav" aria-label="Menu Rekap">
+          <a href="./index.html" target="_blank" rel="noopener noreferrer" class="nav-tab">
+            <svg class="ui-icon" width="15
