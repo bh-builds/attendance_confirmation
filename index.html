@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoAttend HKN ke-62 • Kementerian Kesehatan RI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="256x256" href="./favicon.png">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('hkn62_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Unified Sticky Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#/peserta" class="brand-lockup">
+          <img src="./favicon.png" alt="Logo Kemenkes RI" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-title">GeoAttend <span class="brand-accent">HKN ke-62</span></span>
+            <span class="brand-subtitle">KEMENTERIAN KESEHATAN RI</span>
+          </div>
+        </a>
+        <div class="header-divider" aria-hidden="true"></div>
+        <nav class="header-nav" aria-label="Navigasi Utama">
+          <a href="#/peserta" class="nav-tab active" data-route="peserta">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Form Peserta</span>
+          </a>
+          <a href="#/pivot" class="nav-tab" data-route="pivot">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+            <span>Rekap PivotTable</span>
+          </a>
+          <a href="#/admin" class="nav-tab" data-route="admin">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Admin Klarifikasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-toggle-group" role="group" aria-label="Pengaturan Tema">
+          <button type="button" class="theme-toggle-btn" id="themeLightBtn" onclick="setTheme('light')" title="Mode Terang" aria-label="Mode Terang">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button type="button" class="theme-toggle-btn" id="themeDarkBtn" onclick="setTheme('dark')" title="Mode Gelap" aria-label="Mode Gelap">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="headerContextualActions" class="header-contextual-actions"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: FORM PESERTA -->
+  <main id="view-peserta" class="view-section mobile-shell">
+    <div class="page-intro">
+      <h1 class="page-intro-title">Rekap & Klarifikasi Kehadiran</h1>
+      <p class="page-intro-sub">Cari dan pilih nama Anda untuk mengecek riwayat absensi atau mengajukan klarifikasi kehadiran.</p>
+    </div>
+
+    <section class="surface-card">
+      <h2 class="section-heading">Identitas Peserta</h2>
+
+      <div class="form-group">
+        <label for="participantSearch">Nama Peserta</label>
+        <div class="searchable-wrap" id="searchableContainer">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="participantSearch"
+              placeholder="Memuat daftar peserta..."
+              autocomplete="off"
+              disabled
+              onfocus="openDropdown()"
+              oninput="filterParticipants()"
+            >
+            <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearParticipantSearch()" aria-label="Hapus pencarian">&times;</button>
+          </div>
+          <div id="participantDropdown" class="dropdown-list"></div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="nipDisplay">NIP</label>
+        <input type="text" id="nipDisplay" class="mono-cell" readonly placeholder="-">
+      </div>
+    </section>
+
+    <section class="surface-card">
+      <h2 class="section-heading">Riwayat Kehadiran per Tanggal</h2>
+      <div class="compact-table-wrap">
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Datang</th>
+              <th>Pulang</th>
+              <th>Durasi</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <tr><td colspan="6" class="empty-state" style="padding:20px 12px;">Sedang memuat data kehadiran...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: REKAP PIVOTTABLE -->
+  <main id="view-pivot" class="view-section page-shell" hidden>
+    <div class="page-intro">
+      <h1 class="page-intro-title">Matriks Rekapitulasi Kehadiran (PivotTable)</h1>
+      <p class="page-intro-sub">Tampilan lengkap jam datang, jam pulang, dan total durasi kehadiran peserta per tanggal kegiatan.</p>
+    </div>
+
+    <section class="kpi-strip pivot-kpi-strip" aria-label="Statistik Kehadiran">
+      <div class="kpi-card highlight">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="kpi-meta">
+          <span class="kpi-label">Total Peserta</span>
+          <span class="kpi-value" id="statParticipants">-</span>
+        </div>
+      </div>
+
+      <div class="kpi-card lime">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div class="kpi-meta">
+          <span class="kpi-label">Hari Kegiatan</span>
+          <span class="kpi-value" id="statDates">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls pivot-toolbar" aria-label="Filter Matriks Kehadiran">
+      <div class="pivot-search-group">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="pivotSearchInput"
+            placeholder="Cari nama peserta atau NIP..."
+            oninput="applyPivotFilters()"
+          >
+          <button type="button" id="pivotClearSearchBtn" class="clear-search" onclick="clearPivotSearch()" aria-label="Hapus pencarian">&times;</button>
+        </div>
+
+        <select id="pivotStatusFilter" onchange="applyPivotFilters()" aria-label="Filter Kelengkapan Durasi">
+          <option value="ALL">Semua Peserta</option>
+          <option value="HAS_SHORT">Memiliki Durasi Kurang (&lt; 6 Jam)</option>
+          <option value="HAS_ZERO">Belum Absen Pulang (0 Jam 0 Menit)</option>
+          <option value="COMPLETE_ONLY">Semua Kehadiran Lengkap (&ge; 6 Jam)</option>
+        </select>
+      </div>
+
+      <div class="legend-group" aria-label="Keterangan Durasi">
+        <span class="control-label">Durasi:</span>
+        <span><span class="dur-pill dur-ok">&ge; 6 Jam</span> Memenuhi</span>
+        <span><span class="dur-pill dur-short">&lt; 6 Jam</span> Kurang</span>
+        <span><span class="dur-pill dur-zero">0 jam 0 menit</span> Belum Pulang</span>
+      </div>
+    </section>
+
+    <section class="table-wrapper">
+      <table id="pivotTable">
+        <thead id="pivotTableHead">
+          <tr>
+            <th class="group-header">Memuat struktur tabel...</th>
+          </tr>
+        </thead>
+        <tbody id="pivotTableBody">
+          <tr>
+            <td class="empty-state">Sedang mengambil data dari sheet <strong>PivotTable</strong>...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- VIEW 3: ADMIN KLARIFIKASI -->
+  <main id="view-admin" class="view-section page-shell" hidden>
+    <div class="page-intro">
+      <h1 class="page-intro-title">Persetujuan Klarifikasi Kehadiran</h1>
+      <p class="page-intro-sub">Tinjau pengajuan klarifikasi peserta dan sinkronkan log CHECKIN / CHECKOUT ke <strong>Sheet1</strong>.</p>
+    </div>
+
+    <section class="kpi-strip" aria-label="Ringkasan Pengajuan Klarifikasi">
+      <div class="kpi-card">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+        <div class="kpi-meta">
+          <span class="kpi-label">Total Pengajuan</span>
+          <span class="kpi-value" id="statTotal">-</span>
+        </div>
+      </div>
+
+      <div class="kpi-card highlight">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="kpi-meta">
+          <span class="kpi-label">Menunggu Approve</span>
+          <span class="kpi-value" id="statPending">-</span>
+        </div>
+      </div>
+
+      <div class="kpi-card lime">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <div class="kpi-meta">
+          <span class="kpi-label">Approved (YES)</span>
+          <span class="kpi-value" id="statApproved">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls admin-toolbar" aria-label="Filter Klarifikasi">
+      <div class="admin-search-group">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="adminSearchInput"
+            placeholder="Cari nama peserta, NIP, tanggal, atau alasan..."
+            oninput="applyAdminFilters()"
+          >
+          <button type="button" id="adminClearSearchBtn" class="clear-search" onclick="clearAdminSearch()" aria-label="Hapus pencarian">&times;</button>
+        </div>
+
+        <select id="approvalFilter" onchange="applyAdminFilters()" aria-label="Filter Status Approval">
+          <option value="ALL">Semua Status Approval</option>
+          <option value="PENDING">Menunggu Approve (Belum YES)</option>
+          <option value="APPROVED">Sudah Approved (YES)</option>
+        </select>
+      </div>
+
+      <span class="period-badge" id="filteredCountBadge">Menampilkan 0 data</span>
+    </section>
+
+    <section class="daily-wrapper">
+      <div class="daily-table-scroll admin-table-wrap">
+        <table class="daily-table">
+          <thead>
+            <tr>
+              <th class="text-center">No</th>
+              <th>Waktu Pengajuan</th>
+              <th>Nama Peserta</th>
+              <th>NIP</th>
+              <th class="text-center">Tanggal</th>
+              <th class="text-center">Datang (24J)</th>
+              <th class="text-center">Pulang (24J)</th>
+              <th class="text-center">Durasi</th>
+              <th>Keterangan / Alasan</th>
+              <th class="text-center">Bukti Dukung</th>
+              <th class="text-center">Approved</th>
+              <th class="text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="clarificationsBody">
+            <tr>
+              <td colspan="12" class="empty-state">Memuat data dari sheet <strong>Clarifications</strong>...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#/peserta" class="nav-tab">Form Peserta</a>
+      <a href="#/pivot" class="nav-tab">Rekap PivotTable</a>
+      <a href="#/admin" class="nav-tab">Admin Klarifikasi</a>
+    </div>
+    <span>Verifikasi Kehadiran HKN62 • Kementerian Kesehatan RI • bh-builds 081383126759</span>
+  </footer>
+
+  <!-- Shared Toast Notification -->
+  <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Modal Pop-up Klarifikasi -->
+  <div class="modal-backdrop" id="clarificationModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card clarify-modal-card" role="dialog" aria-modal="true" aria-labelledby="clarifyModalTitle">
+      <div class="modal-header">
+        <div class="modal-title">
+          <h3 id="clarifyModalTitle">Pengajuan Klarifikasi Kehadiran</h3>
+          <span>Lengkapi jam kehadiran dan tautan bukti dukung</span>
+        </div>
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="Tutup">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="clarificationForm" onsubmit="submitModalClarification(event)">
+        <div class="modal-body form-modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="modalDate">Tanggal</label>
+              <input type="text" id="modalDate" class="mono-cell" readonly>
+            </div>
+            <div class="form-group">
+              <label for="modalDuration">Total Durasi</label>
+              <input type="text" id="modalDuration" class="mono-cell" readonly>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="modalCheckIn">Jam Datang (24 Jam)</label>
+              <input
+                type="text"
+                id="modalCheckIn"
+                class="time-24-input"
+                inputmode="numeric"
+                maxlength="8"
+                placeholder="07:30:00"
+                oninput="handleTime24Input(this)"
+                onblur="normalizeTime24Field(this)"
+              >
+              <span class="input-hint">Format: JJ:MM:DD</span>
+            </div>
+            <div class="form-group">
+              <label for="modalCheckOut">Jam Pulang (24 Jam)</label>
+              <input
+                type="text"
+                id="modalCheckOut"
+                class="time-24-input"
+                inputmode="numeric"
+                maxlength="8"
+                placeholder="16:00:00"
+                oninput="handleTime24Input(this)"
+                onblur="normalizeTime24Field(this)"
+              >
+              <span class="input-hint">Format: JJ:MM:DD</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalNotes">Keterangan / Alasan<span class="req">*</span></label>
+            <textarea id="modalNotes" rows="2" required placeholder="Wajib diisi — contoh: Lupa absen pulang sesi sore, Dinas Luar, atau Sakit..."></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="modalEvidence">Tautan Bukti Dukung (Google Drive / URL)<span class="req">*</span></label>
+            <input type="url" id="modalEvidence" required placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn-primary" id="modalSaveBtn">Simpan Klarifikasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       SHARED CONFIGURATION & UTILITIES
+       ======================================================================== */
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzM80HcT9z6vG9lhzHcFhFDOy6w3dHK1LnN-R5xEE4DkcxuuVDAmq2jDpO3DHVxmyKgvw/exec';
+    const SPREADSHEET_ID = '1FfbhZIa7wJIHpTjfB4domAnzf7boYX7FiFpu1fgbcsA';
+    const GVIZ_PIVOT_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=PivotTable`;
+    const GVIZ_CLARIFICATIONS_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=Clarifications`;
+
+    const ROUTES = ['peserta', 'pivot', 'admin'];
+    const ROUTE_TITLES = {
+      peserta: 'Form Klarifikasi Kehadiran • GeoAttend HKN ke-62',
+      pivot: 'Rekapitulasi PivotTable • GeoAttend HKN ke-62',
+      admin: 'Admin Verifikasi Klarifikasi • GeoAttend HKN ke-62'
+    };
+    const loadedRoutes = {};
+
+    function syncThemeButtons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const lightBtn = document.getElementById('themeLightBtn');
+      const darkBtn = document.getElementById('themeDarkBtn');
+      if (lightBtn) lightBtn.classList.toggle('is-active', !isDark);
+      if (darkBtn) darkBtn.classList.toggle('is-active', isDark);
+    }
+
+    function setTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      try {
+        localStorage.setItem('hkn62_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      syncThemeButtons();
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = isError ? 'toast-banner warning show' : 'toast-banner success show';
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatTime24(raw) {
+      if (!raw || raw === '-') return '-';
+      const str = String(raw).trim();
+      if (str === '00:00:00') return '00:00:00';
+
+      const match = str.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?\s*(AM|PM)?$/i);
+      if (match) {
+        let hrs = parseInt(match[1], 10);
+        const mins = parseInt(match[2], 10);
+        const secs = match[3] !== undefined ? parseInt(match[3], 10) : 0;
+        const period = match[4] ? match[4].toUpperCase() : null;
+
+        if (period === 'PM' && hrs < 12) hrs += 12;
+        if (period === 'AM' && hrs === 12) hrs = 0;
+
+        if (hrs >= 0 && hrs <= 23 && mins >= 0 && mins <= 59 && secs >= 0 && secs <= 59) {
+          return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+      }
+
+      if (str.includes('T') || str.includes('GMT')) {
+        const dt = new Date(str);
+        if (!isNaN(dt.getTime())) {
+          return new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(dt);
+        }
+      }
+
+      return str;
+    }
+
+    function parseDurationMinutes(durationStr) {
+      if (!durationStr || durationStr === '-') return null;
+      const str = String(durationStr).trim().toLowerCase();
+
+      const jamMatch = str.match(/(\d+)\s*jam/);
+      const menitMatch = str.match(/(\d+)\s*menit/);
+      if (jamMatch || menitMatch) {
+        const hrs = jamMatch ? parseInt(jamMatch[1], 10) : 0;
+        const mins = menitMatch ? parseInt(menitMatch[1], 10) : 0;
+        return hrs * 60 + mins;
+      }
+
+      if (str.includes(':')) {
+        const parts = str.split(':').map(Number);
+        if (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+          return parts[0] * 60 + parts[1];
+        }
+      }
+
+      return null;
+    }
+
+    /* ========================================================================
+       HASH ROUTING & HEADER CONTEXTUAL CONTROLS
+       ======================================================================== */
+    const REFRESH_ICON_SVG = `
+      <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+        <path d="M3 3v5h5"></path>
+        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+        <path d="M16 16h5v5"></path>
+      </svg>
+    `;
+
+    const CSV_ICON_SVG = `
+      <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+    `;
+
+    function renderHeaderActions(route) {
+      const container = document.getElementById('headerContextualActions');
+      if (!container) return;
+
+      if (route === 'pivot') {
+        container.innerHTML = `
+          <button type="button" class="nav-btn" onclick="loadPivotData()" title="Muat Ulang">
+            ${REFRESH_ICON_SVG}
+            <span class="btn-label-long">Muat Ulang</span>
+          </button>
+          <button type="button" class="refresh-btn" onclick="exportFilteredCSV()" title="Unduh CSV">
+            ${CSV_ICON_SVG}
+            <span>CSV</span>
+          </button>
+        `;
+      } else if (route === 'admin') {
+        container.innerHTML = `
+          <button type="button" class="refresh-btn" onclick="loadClarifications()" title="Muat Ulang Data">
+            ${REFRESH_ICON_SVG}
+            <span>Muat Ulang<span class="btn-label-long"> Data</span></span>
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <button type="button" class="nav-btn" onclick="loadAttendanceData()" title="Muat Ulang">
+            ${REFRESH_ICON_SVG}
+            <span class="btn-label-long">Muat Ulang</span>
+          </button>
+        `;
+      }
+    }
+
+    function navigateToRoute() {
+      const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+      const activeRoute = ROUTES.includes(hash) ? hash : 'peserta';
+
+      ROUTES.forEach((route) => {
+        const viewEl = document.getElementById(`view-${route}`);
+        if (viewEl) viewEl.hidden = route !== activeRoute;
+
+        document.querySelectorAll(`.nav-tab[data-route="${route}"]`).forEach((tab) => {
+          tab.classList.toggle('active', route === activeRoute);
+        });
+      });
+
+      document.title = ROUTE_TITLES[activeRoute] || ROUTE_TITLES.peserta;
+      renderHeaderActions(activeRoute);
+
+      if (!loadedRoutes[activeRoute]) {
+        loadedRoutes[activeRoute] = true;
+        if (activeRoute === 'peserta') loadAttendanceData();
+        if (activeRoute === 'pivot') loadPivotData();
+        if (activeRoute === 'admin') loadClarifications();
+      }
+    }
+
+    window.addEventListener('hashchange', navigateToRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeButtons();
+      navigateToRoute();
+    });
+
+    /* ========================================================================
+       VIEW 1: FORM PESERTA & KLARIFIKASI
+       ======================================================================== */
+    let appData = { dates: [], participants: [] };
+    let selectedParticipantIdx = -1;
+
+    document.addEventListener('click', (e) => {
+      const container = document.getElementById('searchableContainer');
+      if (container && !container.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    function resolveRecordDateDisplay(rec, recIdx) {
+      const raw = rec && rec.date !== undefined && rec.date !== null ? String(rec.date).trim() : '';
+      const isTimeOnly = /^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?(\s*(AM|PM))?$/i.test(raw);
+
+      if (raw && raw !== '-' && !isTimeOnly) {
+        return formatDateID(raw);
+      }
+
+      if (Array.isArray(appData.dates) && appData.dates[recIdx]) {
+        const headerRaw = String(appData.dates[recIdx]).trim();
+        if (headerRaw && !/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/i.test(headerRaw)) {
+          return formatDateID(headerRaw);
+        }
+      }
+
+      const person = appData.participants[selectedParticipantIdx];
+      if (person && Array.isArray(person.records)) {
+        for (let i = 0; i < person.records.length; i++) {
+          const candidate = String(person.records[i]?.date || '').trim();
+          const dmy = candidate.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+          if (dmy) {
+            const baseDate = new Date(Date.UTC(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]) + (recIdx - i)));
+            const d = String(baseDate.getUTCDate()).padStart(2, '0');
+            const m = String(baseDate.getUTCMonth() + 1).padStart(2, '0');
+            const y = baseDate.getUTCFullYear();
+            return `${d}/${m}/${y}`;
+          }
+        }
+      }
+
+      return recIdx === 0 ? '13/11/2026' : (raw || '-');
+    }
+
+    function formatDateID(raw) {
+      if (!raw || raw === '-') return '-';
+      const str = String(raw).trim();
+
+      const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmyMatch) {
+        return `${dmyMatch[1].padStart(2, '0')}/${dmyMatch[2].padStart(2, '0')}/${dmyMatch[3]}`;
+      }
+
+      const ymdMatch = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (ymdMatch) {
+        return `${ymdMatch[3].padStart(2, '0')}/${ymdMatch[2].padStart(2, '0')}/${ymdMatch[1]}`;
+      }
+
+      const dt = new Date(str);
+      if (!isNaN(dt.getTime())) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }).formatToParts(dt);
+
+        const day = parts.find(p => p.type === 'day')?.value;
+        const month = parts.find(p => p.type === 'month')?.value;
+        const year = parts.find(p => p.type === 'year')?.value;
+        if (day && month && year) {
+          return `${day}/${month}/${year}`;
+        }
+      }
+
+      return str;
+    }
+
+    function isValidTime24(val) {
+      if (!val) return true;
+      return /^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/.test(val.trim());
+    }
+
+    function handleTime24Input(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 6);
+      let formatted = '';
+      if (digits.length > 0) formatted = digits.slice(0, 2);
+      if (digits.length > 2) formatted += ':' + digits.slice(2, 4);
+      if (digits.length > 4) formatted += ':' + digits.slice(4, 6);
+      input.value = formatted;
+      recalcModalDuration();
+    }
+
+    function normalizeTime24Field(input) {
+      const val = input.value.trim();
+      if (!val) {
+        recalcModalDuration();
+        return;
+      }
+      const match = val.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
+      if (match) {
+        const h = parseInt(match[1], 10);
+        const m = parseInt(match[2], 10);
+        const s = match[3] !== undefined ? parseInt(match[3], 10) : 0;
+        if (h >= 0 && h <= 23 && m >= 0 && m <= 59 && s >= 0 && s <= 59) {
+          input.value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+      }
+      recalcModalDuration();
+    }
+
+    async function loadAttendanceData() {
+      const tbody = document.getElementById('attendanceTableBody');
+      if (selectedParticipantIdx < 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state" style="padding:20px 12px;">Sedang memuat data kehadiran...</td></tr>';
+      }
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, { redirect: 'follow' });
+        const rawText = await res.text();
+
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error('Respons server tidak sesuai format (pastikan akses Apps Script diatur ke "Anyone" dan sudah deploy versi terbaru).');
+        }
+
+        if (json.status !== 'success') throw new Error(json.message);
+        initPesertaApp(json.data);
+      } catch (err) {
+        const searchInput = document.getElementById('participantSearch');
+        searchInput.placeholder = 'Gagal memuat data';
+        tbody.innerHTML =
+          `<tr><td colspan="6" class="empty-state" style="color:var(--danger-text); white-space:normal; padding:16px;">Gagal memuat data: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function initPesertaApp(data) {
+      const previousSelectedName = selectedParticipantIdx >= 0
+        ? appData.participants[selectedParticipantIdx]?.name
+        : null;
+
+      appData = data;
+      const searchInput = document.getElementById('participantSearch');
+      searchInput.disabled = false;
+      searchInput.placeholder = 'Ketik nama atau NIP peserta...';
+
+      if (previousSelectedName) {
+        const foundIdx = data.participants.findIndex(p => p.name === previousSelectedName);
+        if (foundIdx !== -1) {
+          selectParticipant(foundIdx, false);
+          return;
+        }
+      }
+
+      selectedParticipantIdx = -1;
+      searchInput.value = '';
+      document.getElementById('nipDisplay').value = '';
+      toggleParticipantClearBtn();
+      document.getElementById('attendanceTableBody').innerHTML =
+        `<tr><td colspan="6" class="empty-state" style="white-space:normal; padding:20px 12px;">Silakan cari dan pilih nama peserta untuk menampilkan riwayat kehadiran.</td></tr>`;
+    }
+
+    function openDropdown() {
+      if (!appData.participants.length) return;
+      renderDropdownOptions(document.getElementById('participantSearch').value);
+      document.getElementById('participantDropdown').classList.add('open');
+    }
+
+    function closeDropdown() {
+      const dropdown = document.getElementById('participantDropdown');
+      if (!dropdown) return;
+      dropdown.classList.remove('open');
+      if (selectedParticipantIdx >= 0 && appData.participants[selectedParticipantIdx]) {
+        document.getElementById('participantSearch').value = appData.participants[selectedParticipantIdx].name;
+      } else {
+        document.getElementById('participantSearch').value = '';
+      }
+      toggleParticipantClearBtn();
+    }
+
+    function filterParticipants() {
+      const query = document.getElementById('participantSearch').value;
+      toggleParticipantClearBtn();
+      renderDropdownOptions(query);
+      document.getElementById('participantDropdown').classList.add('open');
+    }
+
+    function clearParticipantSearch() {
+      const input = document.getElementById('participantSearch');
+      selectedParticipantIdx = -1;
+      input.value = '';
+      document.getElementById('nipDisplay').value = '';
+      toggleParticipantClearBtn();
+      document.getElementById('attendanceTableBody').innerHTML =
+        `<tr><td colspan="6" class="empty-state" style="white-space:normal; padding:20px 12px;">Silakan cari dan pilih nama peserta untuk menampilkan riwayat kehadiran.</td></tr>`;
+      renderDropdownOptions('');
+      document.getElementById('participantDropdown').classList.add('open');
+      input.focus();
+    }
+
+    function toggleParticipantClearBtn() {
+      const val = document.getElementById('participantSearch').value;
+      document.getElementById('clearSearchBtn').style.display = val ? 'flex' : 'none';
+    }
+
+    function renderDropdownOptions(query) {
+      const listEl = document.getElementById('participantDropdown');
+      const q = (query || '').trim().toLowerCase();
+
+      const matches = appData.participants
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) =>
+          p.name.toLowerCase().includes(q) ||
+          (p.nip && p.nip.toLowerCase().includes(q))
+        );
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `<div class="dropdown-empty">Nama atau NIP tidak ditemukan</div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      matches.forEach(({ p, idx }) => {
+        const item = document.createElement('div');
+        item.className = 'dropdown-item' + (idx === selectedParticipantIdx ? ' active' : '');
+        item.innerHTML = `
+          <span><strong>${escapeHtml(p.name)}</strong></span>
+          <span class="item-nip">NIP: ${escapeHtml(p.nip || '-')}</span>
+        `;
+        item.onclick = () => selectParticipant(idx, true);
+        listEl.appendChild(item);
+      });
+    }
+
+    function selectParticipant(idx, shouldCloseDropdown) {
+      const person = appData.participants[idx];
+      if (!person) return;
+
+      selectedParticipantIdx = idx;
+      document.getElementById('participantSearch').value = person.name;
+      document.getElementById('nipDisplay').value = person.nip || '-';
+      toggleParticipantClearBtn();
+      renderPesertaTable(person);
+
+      if (shouldCloseDropdown) {
+        document.getElementById('participantDropdown').classList.remove('open');
+      }
+    }
+
+    function formatStatusLabel(rec, isUnderSixHours) {
+      if (rec.isClarified) return 'Terklarifikasi';
+      if (rec.status.includes('Absent')) return 'Tidak Hadir';
+      if (isUnderSixHours) return 'Kurang';
+      if (rec.status.includes('Missing Check-Out')) return 'Belum Absen Pulang';
+      if (rec.status.includes('Missing Check-In')) return 'Belum Absen Datang';
+      if (rec.status === 'Complete') return 'Hadir';
+      return rec.status;
+    }
+
+    function renderPesertaTable(person) {
+      const tbody = document.getElementById('attendanceTableBody');
+      tbody.innerHTML = '';
+
+      person.records.forEach((rec, recIdx) => {
+        const durationMins = parseDurationMinutes(rec.duration);
+        const isUnderSixHours = durationMins !== null && durationMins < 360;
+
+        let badgeClass = 'is-complete';
+        if (rec.isClarified) {
+          badgeClass = 'is-clarified';
+        } else if (rec.status.includes('Absent')) {
+          badgeClass = 'is-absent';
+        } else if (isUnderSixHours) {
+          badgeClass = 'is-short';
+        } else if (rec.status.includes('Missing')) {
+          badgeClass = 'is-warn';
+        }
+
+        const statusText = formatStatusLabel(rec, isUnderSixHours);
+        const displayDate = resolveRecordDateDisplay(rec, recIdx);
+        const checkIn24 = formatTime24(rec.checkIn);
+        const checkOut24 = formatTime24(rec.checkOut);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="mono-cell" style="font-weight:700; color:var(--text-main);">${escapeHtml(displayDate)}</td>
+          <td class="mono-cell">${escapeHtml(checkIn24)}</td>
+          <td class="mono-cell">${escapeHtml(checkOut24)}</td>
+          <td class="mono-cell">${escapeHtml(rec.duration)}</td>
+          <td><span class="att-badge ${badgeClass}">${escapeHtml(statusText)}</span></td>
+          <td><button type="button" class="btn-clarify" onclick="openClarifyModal(${recIdx})">Klarifikasi</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openClarifyModal(recIdx) {
+      const person = appData.participants[selectedParticipantIdx];
+      if (!person) return;
+
+      const rec = person.records[recIdx];
+      const checkIn24 = formatTime24(rec.checkIn);
+      const checkOut24 = formatTime24(rec.checkOut);
+      const displayDate = resolveRecordDateDisplay(rec, recIdx);
+
+      const modalDateEl = document.getElementById('modalDate');
+      modalDateEl.value = displayDate;
+      modalDateEl.dataset.rawDate = (rec.date && rec.date !== '00:00:00') ? rec.date : displayDate;
+
+      document.getElementById('modalCheckIn').value =
+        (checkIn24 && checkIn24 !== '-' && checkIn24 !== '00:00:00') ? checkIn24 : '';
+      document.getElementById('modalCheckOut').value =
+        (checkOut24 && checkOut24 !== '-' && checkOut24 !== '00:00:00') ? checkOut24 : '';
+      document.getElementById('modalDuration').value = rec.duration || '0 jam 0 menit';
+      document.getElementById('modalNotes').value = rec.notes || '';
+      document.getElementById('modalEvidence').value = rec.linkGDrive || rec.evidenceLink || '';
+
+      document.getElementById('clarificationModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('clarificationModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'clarificationModal') {
+        closeModal();
+      }
+    }
+
+    function recalcModalDuration() {
+      const inVal = document.getElementById('modalCheckIn').value.trim();
+      const outVal = document.getElementById('modalCheckOut').value.trim();
+      if (!inVal || !outVal || !isValidTime24(inVal) || !isValidTime24(outVal)) {
+        document.getElementById('modalDuration').value = '0 jam 0 menit';
+        return;
+      }
+      const inParts = inVal.split(':').map(Number);
+      const outParts = outVal.split(':').map(Number);
+      const inMins = inParts[0] * 60 + inParts[1];
+      const outMins = outParts[0] * 60 + outParts[1];
+      const diff = outMins - inMins;
+
+      if (diff <= 0) {
+        document.getElementById('modalDuration').value = '0 jam 0 menit';
+      } else {
+        const hrs = Math.floor(diff / 60);
+        const mins = diff % 60;
+        document.getElementById('modalDuration').value = `${hrs} jam ${mins} menit`;
+      }
+    }
+
+    async function submitModalClarification(e) {
+      e.preventDefault();
+
+      const person = appData.participants[selectedParticipantIdx];
+      if (!person) return;
+
+      const checkInInput = document.getElementById('modalCheckIn');
+      const checkOutInput = document.getElementById('modalCheckOut');
+      normalizeTime24Field(checkInInput);
+      normalizeTime24Field(checkOutInput);
+
+      const checkInVal = checkInInput.value.trim();
+      const checkOutVal = checkOutInput.value.trim();
+      const notesVal = document.getElementById('modalNotes').value.trim();
+      const linkVal = document.getElementById('modalEvidence').value.trim();
+
+      if (!isValidTime24(checkInVal)) {
+        showToast('Format Jam Datang harus menggunakan format 24 jam yang valid (00:00:00 – 23:59:59).', true);
+        checkInInput.focus();
+        return;
+      }
+      if (!isValidTime24(checkOutVal)) {
+        showToast('Format Jam Pulang harus menggunakan format 24 jam yang valid (00:00:00 – 23:59:59).', true);
+        checkOutInput.focus();
+        return;
+      }
+      if (!notesVal) {
+        showToast('Keterangan / Alasan wajib diisi.', true);
+        document.getElementById('modalNotes').focus();
+        return;
+      }
+      if (!linkVal) {
+        showToast('Tautan Bukti Dukung (Google Drive / URL) wajib diisi.', true);
+        document.getElementById('modalEvidence').focus();
+        return;
+      }
+
+      const btn = document.getElementById('modalSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const modalDateEl = document.getElementById('modalDate');
+      const payload = {
+        name: person.name,
+        nip: person.nip,
+        date: modalDateEl.dataset.rawDate || modalDateEl.value,
+        status: 'Terklarifikasi',
+        checkIn: checkInVal,
+        checkOut: checkOutVal,
+        notes: notesVal,
+        linkGDrive: linkVal
+      };
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status !== 'success') throw new Error(json.message);
+
+        closeModal();
+        initPesertaApp(json.data);
+        loadedRoutes.admin = false; // Refresh admin cache on next visit
+        showToast('Klarifikasi kehadiran berhasil disimpan!');
+      } catch (err) {
+        showToast('Gagal menyimpan : ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Klarifikasi';
+      }
+    }
+
+    /* ========================================================================
+       VIEW 2: REKAP PIVOTTABLE
+       ======================================================================== */
+    let pivotData = { dates: [], participants: [] };
+    let filteredPivotParticipants = [];
+
+    async function loadPivotData() {
+      const tbody = document.getElementById('pivotTableBody');
+      tbody.innerHTML = '<tr><td colspan="18" class="empty-state">Sedang memuat data dari sheet <strong>PivotTable</strong>...</td></tr>';
+
+      try {
+        const res = await fetch(GVIZ_PIVOT_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        pivotData = parseGvizPivotTable(text);
+        renderPivotApp();
+      } catch (err) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="18" class="empty-state" style="color:var(--danger-text);">
+              Gagal memuat data PivotTable: ${escapeHtml(err.message)}
+            </td>
+          </tr>`;
+      }
+    }
+
+    function parseGvizPivotTable(rawText) {
+      const jsonStr = rawText.replace(/^[^(]+\(/, '').replace(/\);?\s*$/, '');
+      const obj = JSON.parse(jsonStr);
+      const rows = obj.table?.rows || [];
+
+      let subHeaderRowIdx = -1;
+      for (let i = 0; i < Math.min(rows.length, 8); i++) {
+        const c = rows[i].c || [];
+        if (getCellStr(c[0]) === 'Nama' && getCellStr(c[1]) === 'NIP') {
+          subHeaderRowIdx = i;
+          break;
+        }
+      }
+
+      if (subHeaderRowIdx < 1) {
+        throw new Error('Header kolom Nama / NIP tidak ditemukan pada sheet PivotTable.');
+      }
+
+      const dateCells = rows[subHeaderRowIdx - 1]?.c || [];
+      const dates = [];
+      const dateColStarts = [];
+
+      for (let c = 2; c < dateCells.length; c += 3) {
+        const rawDate = getCellStr(dateCells[c]);
+        if (rawDate && !/^(grand\s*)?total$/i.test(rawDate)) {
+          dates.push(rawDate);
+          dateColStarts.push(c);
+        }
+      }
+
+      const participants = [];
+      for (let r = subHeaderRowIdx + 1; r < rows.length; r++) {
+        const cells = rows[r].c || [];
+        const name = getCellStr(cells[0]);
+        if (!name || /grand total/i.test(name)) continue;
+
+        const nip = getCellStr(cells[1]) || '-';
+        const records = dateColStarts.map((startCol) => {
+          const checkIn = formatTime24(getCellStr(cells[startCol]) || '-');
+          const checkOut = formatTime24(getCellStr(cells[startCol + 1]) || '-');
+          const duration = getCellStr(cells[startCol + 2]) || '-';
+          const minutes = parseDurationMinutes(duration);
+          return { checkIn, checkOut, duration, minutes };
+        });
+
+        participants.push({ name, nip, records });
+      }
+
+      participants.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+      return { dates, participants };
+    }
+
+    function getCellStr(cell) {
+      if (!cell) return '';
+      const val = cell.f ?? cell.v;
+      return val != null ? String(val).trim() : '';
+    }
+
+    function renderPivotApp() {
+      document.getElementById('statParticipants').textContent = pivotData.participants.length;
+      document.getElementById('statDates').textContent = pivotData.dates.length;
+      buildPivotHeaders();
+      applyPivotFilters();
+    }
+
+    function buildPivotHeaders() {
+      const thead = document.getElementById('pivotTableHead');
+      const dateHeaders = pivotData.dates
+        .map((date) => `<th colspan="3" class="group-header group-divider">${escapeHtml(date)}</th>`)
+        .join('');
+
+      const subHeaders = pivotData.dates
+        .map(() => '<th>Datang</th><th>Pulang</th><th class="group-divider">Durasi</th>')
+        .join('');
+
+      thead.innerHTML = `
+        <tr>
+          <th class="sticky-col-0" rowspan="2">No</th>
+          <th class="sticky-col-1" rowspan="2">Nama Peserta</th>
+          <th class="nip-col group-divider" rowspan="2">NIP</th>
+          ${dateHeaders}
+        </tr>
+        <tr>
+          ${subHeaders}
+        </tr>
+      `;
+    }
+
+    function clearPivotSearch() {
+      const input = document.getElementById('pivotSearchInput');
+      input.value = '';
+      applyPivotFilters();
+      input.focus();
+    }
+
+    function applyPivotFilters() {
+      const query = document.getElementById('pivotSearchInput').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('pivotStatusFilter').value;
+      document.getElementById('pivotClearSearchBtn').style.display = query ? 'block' : 'none';
+
+      filteredPivotParticipants = pivotData.participants.filter((person) => {
+        const matchesText =
+          !query ||
+          person.name.toLowerCase().includes(query) ||
+          person.nip.toLowerCase().includes(query);
+
+        if (!matchesText) return false;
+        if (statusFilter === 'ALL') return true;
+
+        const activeRecs = person.records.filter((r) => r.duration !== '-');
+        if (statusFilter === 'HAS_SHORT') {
+          return activeRecs.some((r) => r.minutes !== null && r.minutes > 0 && r.minutes < 360);
+        }
+        if (statusFilter === 'HAS_ZERO') {
+          return activeRecs.some((r) => r.minutes === 0);
+        }
+        if (statusFilter === 'COMPLETE_ONLY') {
+          return activeRecs.length > 0 && activeRecs.every((r) => r.minutes !== null && r.minutes >= 360);
+        }
+        return true;
+      });
+
+      renderPivotTableBody();
+    }
+
+    function renderPivotTableBody() {
+      const tbody = document.getElementById('pivotTableBody');
+      const totalCols = 3 + pivotData.dates.length * 3;
+
+      if (!filteredPivotParticipants.length) {
+        tbody.innerHTML = `<tr><td colspan="${totalCols}" class="empty-state">Tidak ada data peserta yang sesuai dengan filter pencarian.</td></tr>`;
+        return;
+      }
+
+      const emptyDash = '<span class="empty-dash">-</span>';
+
+      tbody.innerHTML = filteredPivotParticipants
+        .map((person, idx) => {
+          const cellsHtml = pivotData.dates
+            .map((_, dIdx) => {
+              const rec = person.records[dIdx] || { checkIn: '-', checkOut: '-', duration: '-', minutes: null };
+              const inHtml = rec.checkIn === '-' ? emptyDash : escapeHtml(rec.checkIn);
+              const outHtml = rec.checkOut === '-' ? emptyDash : escapeHtml(rec.checkOut);
+
+              let durHtml = emptyDash;
+              if (rec.duration !== '-') {
+                let pillClass = 'dur-ok';
+                if (rec.minutes === 0) pillClass = 'dur-zero';
+                else if (rec.minutes !== null && rec.minutes < 360) pillClass = 'dur-short';
+
+                durHtml = `<span class="dur-pill ${pillClass}">${escapeHtml(rec.duration)}</span>`;
+              }
+
+              return `<td class="time-cell">${inHtml}</td><td class="time-cell">${outHtml}</td><td class="dur-cell group-divider">${durHtml}</td>`;
+            })
+            .join('');
+
+          return `
+            <tr>
+              <td class="sticky-col-0">${idx + 1}</td>
+              <td class="sticky-col-1" title="${escapeHtml(person.name)}">${escapeHtml(person.name)}</td>
+              <td class="nip-col group-divider">${escapeHtml(person.nip)}</td>
+              ${cellsHtml}
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function exportFilteredCSV() {
+      if (!filteredPivotParticipants.length) return;
+
+      const headers = ['No', 'Nama', 'NIP'];
+      pivotData.dates.forEach((date) => {
+        headers.push(`${date} - Datang`, `${date} - Pulang`, `${date} - Durasi`);
+      });
+
+      const csvRows = [headers.map(escapeCsv).join(',')];
+
+      filteredPivotParticipants.forEach((person, idx) => {
+        const row = [idx + 1, person.name, `="${person.nip === '-' ? '' : person.nip}"`];
+        pivotData.dates.forEach((_, dIdx) => {
+          const rec = person.records[dIdx] || {};
+          row.push(rec.checkIn || '-', rec.checkOut || '-', rec.duration || '-');
+        });
+        csvRows.push(row.map(escapeCsv).join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_PivotTable_HKN62.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeCsv(val) {
+      const str = String(val ?? '');
+      if (str.startsWith('="')) return str;
+      return /[,"\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    }
+
+    /* ========================================================================
+       VIEW 3: ADMIN VERIFIKASI KLARIFIKASI
+       ======================================================================== */
+    let clarificationsList = [];
+    let filteredAdminList = [];
+
+    async function loadClarifications() {
+      const tbody = document.getElementById('clarificationsBody');
+      tbody.innerHTML = `<tr><td colspan="12" class="empty-state">Sedang memuat daftar peserta dari sheet <strong>Clarifications</strong>...</td></tr>`;
+
+      try {
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=clarifications`, { redirect: 'follow' });
+        const text = await res.text();
+        const json = JSON.parse(text);
+
+        if (json.status === 'success' && Array.isArray(json.data)) {
+          clarificationsList = json.data;
+          updateAdminStats();
+          applyAdminFilters();
+          return;
+        }
+        throw new Error(json.message || 'Endpoint action=clarifications belum tersedia di Code.gs');
+      } catch (err) {
+        try {
+          const gvizRes = await fetch(GVIZ_CLARIFICATIONS_URL);
+          const gvizText = await gvizRes.text();
+          clarificationsList = parseGvizClarifications(gvizText);
+          updateAdminStats();
+          applyAdminFilters();
+        } catch (fallbackErr) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="12" class="empty-state" style="color:var(--danger-text);">
+                Gagal memuat data Clarifications: ${escapeHtml(err.message)}
+              </td>
+            </tr>`;
+        }
+      }
+    }
+
+    function parseGvizClarifications(rawText) {
+      const jsonStr = rawText.replace(/^[^(]+\(/, '').replace(/\);?\s*$/, '');
+      const obj = JSON.parse(jsonStr);
+      const rows = obj.table.rows || [];
+      const list = [];
+
+      rows.forEach((r, idx) => {
+        const c = r.c || [];
+        const nama = getCellStr(c[1]);
+        if (!nama || nama === 'Nama') return;
+        list.push({
+          rowNumber: idx + 2,
+          submittedAt: getCellStr(c[0]),
+          nama: nama,
+          nip: getCellStr(c[2]),
+          date: getCellStr(c[3]),
+          clarifiedCheckIn: getCellStr(c[4]),
+          clarifiedCheckOut: getCellStr(c[5]),
+          calculatedDuration: getCellStr(c[6]),
+          status: getCellStr(c[7]),
+          notes: getCellStr(c[8]),
+          linkGDrive: getCellStr(c[9]),
+          approved: getCellStr(c[10]).toUpperCase()
+        });
+      });
+
+      return list;
+    }
+
+    function updateAdminStats() {
+      const total = clarificationsList.length;
+      const approvedCount = clarificationsList.filter(item => item.approved === 'YES').length;
+      const pendingCount = total - approvedCount;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statPending').textContent = pendingCount;
+      document.getElementById('statApproved').textContent = approvedCount;
+    }
+
+    function clearAdminSearch() {
+      const input = document.getElementById('adminSearchInput');
+      input.value = '';
+      applyAdminFilters();
+      input.focus();
+    }
+
+    function applyAdminFilters() {
+      const query = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+      const approvalFilter = document.getElementById('approvalFilter').value;
+      document.getElementById('adminClearSearchBtn').style.display = query ? 'block' : 'none';
+
+      filteredAdminList = clarificationsList.filter(item => {
+        const isApproved = item.approved === 'YES';
+        if (approvalFilter === 'APPROVED' && !isApproved) return false;
+        if (approvalFilter === 'PENDING' && isApproved) return false;
+
+        if (!query) return true;
+        return (
+          item.nama.toLowerCase().includes(query) ||
+          item.nip.toLowerCase().includes(query) ||
+          item.date.toLowerCase().includes(query) ||
+          item.notes.toLowerCase().includes(query)
+        );
+      });
+
+      const badge = document.getElementById('filteredCountBadge');
+      if (badge) {
+        badge.textContent = `Menampilkan ${filteredAdminList.length} dari ${clarificationsList.length} data`;
+      }
+
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('clarificationsBody');
+
+      if (filteredAdminList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" class="empty-state">Tidak ada data klarifikasi yang sesuai dengan filter.</td></tr>`;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      filteredAdminList.forEach((item, idx) => {
+        const isApproved = item.approved === 'YES';
+        const tr = document.createElement('tr');
+
+        const mins = parseDurationMinutes(item.calculatedDuration);
+        let durBadgeClass = 'is-ok';
+        if (mins !== null && mins < 360) durBadgeClass = 'is-short';
+
+        const linkHtml = item.linkGDrive
+          ? `<a href="${escapeHtml(item.linkGDrive)}" target="_blank" rel="noopener noreferrer" class="evidence-link">
+              <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Buka Bukti</span>
+            </a>`
+          : `<span class="mono-cell">-</span>`;
+
+        const approvedBadge = isApproved
+          ? `<span class="status-pill is-ok">YES</span>`
+          : `<span class="status-pill is-pending">PENDING</span>`;
+
+        tr.innerHTML = `
+          <td class="text-center mono-cell">${idx + 1}</td>
+          <td class="mono-cell">${escapeHtml(item.submittedAt || '-')}</td>
+          <td class="name-cell">${escapeHtml(item.nama)}</td>
+          <td class="mono-cell">${escapeHtml(item.nip || '-')}</td>
+          <td class="text-center mono-cell">${escapeHtml(item.date || '-')}</td>
+          <td class="text-center mono-cell">${escapeHtml(formatTime24(item.clarifiedCheckIn))}</td>
+          <td class="text-center mono-cell">${escapeHtml(formatTime24(item.clarifiedCheckOut))}</td>
+          <td class="text-center"><span class="status-pill ${durBadgeClass}">${escapeHtml(item.calculatedDuration || '-')}</span></td>
+          <td class="col-notes">${escapeHtml(item.notes || '-')}</td>
+          <td class="text-center">${linkHtml}</td>
+          <td class="text-center" id="status-cell-${item.rowNumber}">${approvedBadge}</td>
+          <td class="text-center">
+            <button
+              type="button"
+              class="btn-primary btn-approve"
+              id="btn-approve-${item.rowNumber}"
+              ${isApproved ? 'disabled' : ''}
+              onclick="approveRow(${item.rowNumber})"
+            >
+              ${isApproved ? 'Approved ✓' : 'Approve'}
+            </button>
+          </td>
+        `;
+
+        fragment.appendChild(tr);
+      });
+
+      tbody.innerHTML = '';
+      tbody.appendChild(fragment);
+    }
+
+    async function approveRow(rowNumber) {
+      const targetItem = clarificationsList.find(x => x.rowNumber === rowNumber);
+      if (!targetItem || targetItem.approved === 'YES') return;
+
+      const btn = document.getElementById(`btn-approve-${rowNumber}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Memproses...';
+      }
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'approveClarification',
+            rowNumber: rowNumber
+          })
+        });
+
+        const text = await response.text();
+        const result = JSON.parse(text);
+
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Gagal memproses approval.');
+        }
+
+        targetItem.approved = 'YES';
+        updateAdminStats();
+        loadedRoutes.pivot = false; // Refresh pivot cache on next visit
+
+        const statusCell = document.getElementById(`status-cell-${rowNumber}`);
+        if (statusCell) {
+          statusCell.innerHTML = `<span class="status-pill is-ok">YES</span>`;
+        }
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Approved ✓';
+        }
+
+        showToast(`Berhasil approve ${targetItem.nama} (${targetItem.date}) & menambahkan log ke Sheet1.`);
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Approve';
+        }
+        showToast(`Gagal approve: ${err.message}`, true);
+      }
+    }
+  </script>
+</body>
+</html>
