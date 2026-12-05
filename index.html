@@ -96,14 +96,58 @@
       letter-spacing: 0.03em;
     }
 
-    /* Searchable Participant Dropdown */
+    /* Searchable Participant Dropdown & Properly Aligned Search Box */
     .searchable-wrap {
       position: relative;
       width: 100%;
     }
-    .searchable-wrap input[type="text"] {
-      padding-left: 32px;
+    .searchable-wrap .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .searchable-wrap .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      pointer-events: none;
+      line-height: 1;
+      z-index: 2;
+    }
+    .searchable-wrap .search-box input[type="text"] {
+      width: 100%;
+      padding-left: 34px;
       padding-right: 32px;
+    }
+    .searchable-wrap .clear-search {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 2;
+    }
+    .searchable-wrap .clear-search:hover {
+      background: var(--surface-subtle);
+      color: var(--text-main);
     }
     .dropdown-list {
       display: none;
@@ -315,22 +359,24 @@
       <div class="form-group">
         <label for="participantSearch">Nama Peserta</label>
         <div class="searchable-wrap" id="searchableContainer">
-          <span class="search-icon" aria-hidden="true">
-            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
-          <input
-            type="text"
-            id="participantSearch"
-            placeholder="Memuat daftar peserta..."
-            autocomplete="off"
-            disabled
-            onfocus="openDropdown()"
-            oninput="filterParticipants()"
-          >
-          <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()" aria-label="Hapus pencarian">&times;</button>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="participantSearch"
+              placeholder="Memuat daftar peserta..."
+              autocomplete="off"
+              disabled
+              onfocus="openDropdown()"
+              oninput="filterParticipants()"
+            >
+            <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()" aria-label="Hapus pencarian">&times;</button>
+          </div>
           <div id="participantDropdown" class="dropdown-list"></div>
         </div>
       </div>
@@ -722,7 +768,7 @@
 
     function toggleClearBtn() {
       const val = document.getElementById('participantSearch').value;
-      document.getElementById('clearSearchBtn').style.display = val ? 'block' : 'none';
+      document.getElementById('clearSearchBtn').style.display = val ? 'flex' : 'none';
     }
 
     function renderDropdownOptions(query) {
