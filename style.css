@@ -3298,3 +3298,75 @@ html.dark .btn-clarify:hover {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   Admin Klarifikasi 3-Column Inline Mobile KPI Cards
+   ========================================================================== */
+.admin-kpi-strip {
+  align-items: stretch;
+}
+
+.admin-kpi-strip .kpi-card {
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .admin-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .admin-kpi-strip .kpi-card {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+  .admin-kpi-strip .kpi-meta {
+    overflow: visible;
+  }
+  .admin-kpi-strip .kpi-label {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-kpi-strip .kpi-card {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 6px;
+  }
+  .admin-kpi-strip .kpi-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .admin-kpi-strip .kpi-icon .ui-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .admin-kpi-strip .kpi-meta {
+    width: 100%;
+    justify-content: space-between;
+    flex: 1 1 auto;
+  }
+  .admin-kpi-strip .kpi-label {
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+  }
+  .admin-kpi-strip .kpi-value {
+    font-size: 16px;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 525px) {
+  .admin-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .admin-kpi-strip .kpi-card.highlight {
+    grid-column: auto;
+  }
+}
