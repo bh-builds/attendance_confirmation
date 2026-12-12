@@ -735,21 +735,19 @@
 
       if (route === 'pivot') {
         container.innerHTML = `
-          <button type="button" class="refresh-btn btn-reload" onclick="loadPivotData(this)" title="Muat Ulang">
+          <button type="button" class="refresh-btn btn-reload" onclick="loadPivotData(this)" title="Muat Ulang" aria-label="Muat Ulang">
             ${REFRESH_ICON_SVG}
-            <span class="btn-label-long">Muat Ulang</span>
           </button>
         `;
       } else if (route === 'admin') {
         const session = getAdminSession();
         if (session) {
           container.innerHTML = `
-            <span class="period-badge" title="Login sebagai ${escapeHtml(session.username)}">${escapeHtml(session.username)}</span>
-            <button type="button" class="refresh-btn btn-reload" onclick="loadClarifications(this)" title="Muat Ulang Data">
+            <button type="button" class="refresh-btn btn-reload" onclick="loadClarifications(this)" title="Muat Ulang Data" aria-label="Muat Ulang Data">
               ${REFRESH_ICON_SVG}
-              <span>Muat Ulang<span class="btn-label-long"> Data</span></span>
             </button>
-            <button type="button" class="nav-btn btn-logout" onclick="logoutAdmin()" title="Keluar">
+            <span class="period-badge header-user-badge" title="Login sebagai ${escapeHtml(session.username)}">${escapeHtml(session.username)}</span>
+            <button type="button" class="nav-btn btn-logout" onclick="logoutAdmin()" title="Keluar" aria-label="Keluar">
               ${LOGOUT_ICON_SVG}
               <span class="btn-label-long">Keluar</span>
             </button>
@@ -764,9 +762,8 @@
         }
       } else {
         container.innerHTML = `
-          <button type="button" class="refresh-btn btn-reload" onclick="loadAttendanceData(this)" title="Muat Ulang">
+          <button type="button" class="refresh-btn btn-reload" onclick="loadAttendanceData(this)" title="Muat Ulang" aria-label="Muat Ulang">
             ${REFRESH_ICON_SVG}
-            <span class="btn-label-long">Muat Ulang</span>
           </button>
         `;
       }
