@@ -713,14 +713,6 @@
       </svg>
     `;
 
-    const CSV_ICON_SVG = `
-      <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-      </svg>
-    `;
-
     const LOGOUT_ICON_SVG = `
       <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -746,10 +738,6 @@
           <button type="button" class="refresh-btn btn-reload" onclick="loadPivotData(this)" title="Muat Ulang">
             ${REFRESH_ICON_SVG}
             <span class="btn-label-long">Muat Ulang</span>
-          </button>
-          <button type="button" class="nav-btn" onclick="exportFilteredCSV()" title="Unduh CSV">
-            ${CSV_ICON_SVG}
-            <span>CSV</span>
           </button>
         `;
       } else if (route === 'admin') {
@@ -1463,39 +1451,6 @@
         .join('');
     }
 
-    function exportFilteredCSV() {
-      if (!filteredPivotParticipants.length) return;
-
-      const headers = ['No', 'Nama', 'NIP'];
-      pivotData.dates.forEach((date) => {
-        headers.push(`${date} - Datang`, `${date} - Pulang`, `${date} - Durasi`);
-      });
-
-      const csvRows = [headers.map(escapeCsv).join(',')];
-
-      filteredPivotParticipants.forEach((person, idx) => {
-        const row = [idx + 1, person.name, `="${person.nip === '-' ? '' : person.nip}"`];
-        pivotData.dates.forEach((_, dIdx) => {
-          const rec = person.records[dIdx] || {};
-          row.push(rec.checkIn || '-', rec.checkOut || '-', rec.duration || '-');
-        });
-        csvRows.push(row.map(escapeCsv).join(','));
-      });
-
-      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Rekap_PivotTable_HKN62.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeCsv(val) {
-      const str = String(val ?? '');
-      if (str.startsWith('="')) return str;
-      return /[,"\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-    }
 
     /* ========================================================================
        VIEW 3: ADMIN VERIFIKASI KLARIFIKASI
