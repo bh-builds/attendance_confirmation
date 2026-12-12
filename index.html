@@ -48,14 +48,14 @@
               <line x1="3" y1="9" x2="21" y2="9"></line>
               <line x1="9" y1="21" x2="9" y2="9"></line>
             </svg>
-            <span>Rekap PivotTable</span>
+            <span>Rekap</span>
           </a>
           <a href="#/admin" class="nav-tab" data-route="admin">
             <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 11l3 3L22 4"></path>
               <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
             </svg>
-            <span>Admin Klarifikasi</span>
+            <span>Admin</span>
           </a>
         </nav>
       </div>
@@ -146,7 +146,7 @@
   <!-- VIEW 2: REKAP PIVOTTABLE -->
   <main id="view-pivot" class="view-section page-shell" hidden>
     <div class="page-intro">
-      <h1 class="page-intro-title">Matriks Rekapitulasi Kehadiran (PivotTable)</h1>
+      <h1 class="page-intro-title">Rekapitulasi Kehadiran</h1>
       <p class="page-intro-sub">Tampilan lengkap jam datang, jam pulang, dan total durasi kehadiran peserta per tanggal kegiatan.</p>
     </div>
 
@@ -362,11 +362,6 @@
 
   <!-- Unified Footer -->
   <footer class="site-footer">
-    <div class="footer-links">
-      <a href="#/peserta" class="nav-tab">Form Peserta</a>
-      <a href="#/pivot" class="nav-tab">Rekap PivotTable</a>
-      <a href="#/admin" class="nav-tab">Admin Klarifikasi</a>
-    </div>
     <span>Verifikasi Kehadiran HKN62 • Kementerian Kesehatan RI • bh-builds 081383126759</span>
   </footer>
 
@@ -748,11 +743,11 @@
 
       if (route === 'pivot') {
         container.innerHTML = `
-          <button type="button" class="nav-btn" onclick="loadPivotData()" title="Muat Ulang">
+          <button type="button" class="refresh-btn btn-reload" onclick="loadPivotData(this)" title="Muat Ulang">
             ${REFRESH_ICON_SVG}
             <span class="btn-label-long">Muat Ulang</span>
           </button>
-          <button type="button" class="refresh-btn" onclick="exportFilteredCSV()" title="Unduh CSV">
+          <button type="button" class="nav-btn" onclick="exportFilteredCSV()" title="Unduh CSV">
             ${CSV_ICON_SVG}
             <span>CSV</span>
           </button>
@@ -762,11 +757,11 @@
         if (session) {
           container.innerHTML = `
             <span class="period-badge" title="Login sebagai ${escapeHtml(session.username)}">${escapeHtml(session.username)}</span>
-            <button type="button" class="refresh-btn" onclick="loadClarifications()" title="Muat Ulang Data">
+            <button type="button" class="refresh-btn btn-reload" onclick="loadClarifications(this)" title="Muat Ulang Data">
               ${REFRESH_ICON_SVG}
               <span>Muat Ulang<span class="btn-label-long"> Data</span></span>
             </button>
-            <button type="button" class="nav-btn" onclick="logoutAdmin()" title="Keluar">
+            <button type="button" class="nav-btn btn-logout" onclick="logoutAdmin()" title="Keluar">
               ${LOGOUT_ICON_SVG}
               <span class="btn-label-long">Keluar</span>
             </button>
@@ -781,7 +776,7 @@
         }
       } else {
         container.innerHTML = `
-          <button type="button" class="nav-btn" onclick="loadAttendanceData()" title="Muat Ulang">
+          <button type="button" class="refresh-btn btn-reload" onclick="loadAttendanceData(this)" title="Muat Ulang">
             ${REFRESH_ICON_SVG}
             <span class="btn-label-long">Muat Ulang</span>
           </button>
@@ -948,7 +943,9 @@
       recalcModalDuration();
     }
 
-    async function loadAttendanceData() {
+    async function loadAttendanceData(btnEl) {
+      const reloadBtn = btnEl || document.querySelector('#headerContextualActions .btn-reload');
+      if (reloadBtn) reloadBtn.classList.add('is-loading');
       const tbody = document.getElementById('attendanceTableBody');
       if (selectedParticipantIdx < 0) {
         tbody.innerHTML = '<tr><td colspan="6" class="empty-state" style="padding:20px 12px;">Sedang memuat data kehadiran...</td></tr>';
@@ -972,6 +969,8 @@
         searchInput.placeholder = 'Gagal memuat data';
         tbody.innerHTML =
           `<tr><td colspan="6" class="empty-state" style="color:var(--danger-text); white-space:normal; padding:16px;">Gagal memuat data: ${escapeHtml(err.message)}</td></tr>`;
+      } finally {
+        if (reloadBtn) reloadBtn.classList.remove('is-loading');
       }
     }
 
@@ -1271,7 +1270,9 @@
     let pivotData = { dates: [], participants: [] };
     let filteredPivotParticipants = [];
 
-    async function loadPivotData() {
+    async function loadPivotData(btnEl) {
+      const reloadBtn = btnEl || document.querySelector('#headerContextualActions .btn-reload');
+      if (reloadBtn) reloadBtn.classList.add('is-loading');
       const tbody = document.getElementById('pivotTableBody');
       tbody.innerHTML = '<tr><td colspan="18" class="empty-state">Sedang memuat data dari sheet <strong>PivotTable</strong>...</td></tr>';
 
@@ -1288,6 +1289,8 @@
               Gagal memuat data PivotTable: ${escapeHtml(err.message)}
             </td>
           </tr>`;
+      } finally {
+        if (reloadBtn) reloadBtn.classList.remove('is-loading');
       }
     }
 
@@ -1500,13 +1503,15 @@
     let clarificationsList = [];
     let filteredAdminList = [];
 
-    async function loadClarifications() {
+    async function loadClarifications(btnEl) {
+      const reloadBtn = btnEl || document.querySelector('#headerContextualActions .btn-reload');
       const session = getAdminSession();
       if (!session) {
         navigateToRoute();
         return;
       }
 
+      if (reloadBtn) reloadBtn.classList.add('is-loading');
       const tbody = document.getElementById('clarificationsBody');
       tbody.innerHTML = `<tr><td colspan="12" class="empty-state">Sedang memuat daftar peserta dari sheet <strong>Clarifications</strong>...</td></tr>`;
 
@@ -1538,6 +1543,8 @@
               Gagal memuat data Clarifications: ${escapeHtml(msg)}
             </td>
           </tr>`;
+      } finally {
+        if (reloadBtn) reloadBtn.classList.remove('is-loading');
       }
     }
 

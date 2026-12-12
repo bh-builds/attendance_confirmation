@@ -3370,3 +3370,79 @@ html.dark .btn-clarify:hover {
     grid-column: auto;
   }
 }
+
+/* ==========================================================================
+   Global Reload SVG Animation, Logout Button, Pivot KPI Row & Footer Polish
+   ========================================================================== */
+@keyframes hkn62Spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+button.btn-reload .ui-icon {
+  transition: transform 0.35s ease;
+}
+
+button.btn-reload:hover .ui-icon {
+  transform: rotate(90deg);
+}
+
+button.btn-reload.is-loading .ui-icon {
+  animation: hkn62Spin 0.8s linear infinite;
+}
+
+/* Red text on white background for Admin Keluar button */
+button.nav-btn.btn-logout {
+  background: #ffffff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+button.nav-btn.btn-logout:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+html.dark button.nav-btn.btn-logout {
+  background: #ffffff;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+html.dark button.nav-btn.btn-logout:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+/* Keep PivotTable 2 KPI cards inline in a single row across all breakpoints */
+.pivot-kpi-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+}
+
+.pivot-kpi-strip .kpi-card {
+  height: 100%;
+}
+
+.pivot-kpi-strip .kpi-card.highlight {
+  grid-column: auto !important;
+}
+
+@media (max-width: 525px) {
+  .pivot-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .pivot-kpi-strip .kpi-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+}
+
+/* Center single-line copyright footer after removing duplicate nav links */
+.site-footer {
+  justify-content: center;
+  text-align: center;
+}
